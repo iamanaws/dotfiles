@@ -72,7 +72,7 @@
 
       inherit (nixpkgs) lib;
       hostUtils = import ./lib/hostUtils.nix { inherit lib; };
-      hostRegistry = hostUtils.discoverHostRegistry inputs.self;
+      hostRegistry = hostUtils.discoverHostRegistry ./os;
 
       mkNixos = import ./lib/mkNixos.nix {
         inherit inputs outputs;
