@@ -1,4 +1,9 @@
-{ inputs, hostRegistry, ... }:
+{
+  inputs,
+  hostRegistry,
+  sshAlgorithms,
+  ...
+}:
 let
   berk = inputs.self.nixosConfigurations.berk.config;
   inherit (berk.users) users groups;
@@ -6,6 +11,10 @@ let
 in
 assert berk.device == hostRegistry.byBackend.openbsd.berk.device;
 assert berk.networking.hostName == "berk";
+assert berk.programs.ssh.kexAlgorithms == sshAlgorithms.kexAlgorithms;
+assert ssh.KexAlgorithms == sshAlgorithms.kexAlgorithms;
+assert ssh.AuthenticationMethods == "publickey";
+assert ssh.AllowAgentForwarding == "no";
 assert ssh.AllowUsers == [ "iamanaws" ];
 assert !ssh.PasswordAuthentication && !ssh.KbdInteractiveAuthentication;
 assert ssh.PermitRootLogin == "no";
