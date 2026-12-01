@@ -20,7 +20,6 @@
     iamanaws.openssh.authorizedKeys.keys = [ userKeys.archimedes.iamanaws ];
     fish.description = "Resident package tester";
 
-    # bestie inherits this initial value. Existing bestie passwords survive activation.
     root.initialHashedPassword = lib.mkForce "*";
     root.hashedPasswordFile = builtins.toFile "locked-password" "*\n";
   };
