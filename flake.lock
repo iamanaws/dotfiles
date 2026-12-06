@@ -412,6 +412,7 @@
       },
       "original": {
         "owner": "iamanaws",
+        "ref": "openbsd-8.0-r2",
         "repo": "nix-openbsd",
         "type": "github"
       }
