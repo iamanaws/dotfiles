@@ -24,7 +24,7 @@
 
   home.packages = [ pkgs.pcmanfm ];
 
-  wayland.windowManager.hyprland.settings.codeEditor._var = lib.mkForce "code";
+  wayland.windowManager.hyprland.settings.codeEditor._var = lib.mkForce (lib.getExe pkgs.zed-editor);
 
   home.sessionVariables = {
     EDITOR = "vim";
