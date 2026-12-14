@@ -18,20 +18,14 @@
   ];
 
   home = {
-    username = "iamanaws";
-    homeDirectory = "/home/iamanaws";
+    packages = [ pkgs.pcmanfm ];
+    sessionVariables.EDITOR = "vim";
+    stateVersion = "24.11";
   };
-
-  home.packages = [ pkgs.pcmanfm ];
 
   wayland.windowManager.hyprland.settings.codeEditor._var = lib.mkForce (lib.getExe pkgs.zed-editor);
-
-  home.sessionVariables = {
-    EDITOR = "vim";
-  };
 
   programs.home-manager.enable = true;
 
   systemd.user.startServices = "sd-switch";
-  home.stateVersion = "24.11";
 }
