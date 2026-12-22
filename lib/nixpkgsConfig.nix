@@ -80,6 +80,5 @@ in
   allowAliases = true;
   checkMeta = true;
   permittedInsecurePackages = [
-    "beekeeper-studio-6.1.4" # Electron 39
   ];
 }
